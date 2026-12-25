@@ -3,22 +3,39 @@
 import { useEffect, useRef, useState } from "react";
 import { ProductGrid } from "@/components/product-grid";
 import { PAGE_SIZE } from "@/config/grid";
+import { useColumnCount } from "@/hooks/use-column-count";
+import { buildGridItems } from "@/lib/grid-items";
 import type { Product } from "@/types/product";
+import type { RichContentBlock } from "@/types/rich-content";
 
 const ALL_CATEGORIES = "";
 
-export function ProductListing({ products }: { products: Product[] }) {
+type ProductListingProps = {
+  products: Product[];
+  contentBlocks: RichContentBlock[];
+};
+
+export function ProductListing({
+  products,
+  contentBlocks,
+}: ProductListingProps) {
   const [category, setCategory] = useState(ALL_CATEGORIES);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const selectRef = useRef<HTMLSelectElement>(null);
   const loadMoreRef = useRef<HTMLParagraphElement>(null);
+  const columns = useColumnCount();
 
   const isFiltered = category !== ALL_CATEGORIES;
   const categories = [...new Set(products.map((product) => product.category))];
   const matchingProducts = isFiltered
     ? products.filter((product) => product.category === category)
     : products;
-  const visibleProducts = matchingProducts.slice(0, visibleCount);
+  const gridItems = buildGridItems({
+    products: matchingProducts,
+    visibleCount,
+    columns,
+    blocks: contentBlocks,
+  });
   const hasMore = visibleCount < matchingProducts.length;
 
   // A new observer reports right away if the line is already on screen.
@@ -83,7 +100,7 @@ export function ProductListing({ products }: { products: Product[] }) {
         {matchingProducts.length}{" "}
         {matchingProducts.length === 1 ? "product" : "products"}
       </p>
-      <ProductGrid products={visibleProducts} />
+      <ProductGrid items={gridItems} />
       {hasMore ? (
         <p ref={loadMoreRef} className="py-8 text-center text-gray-600">
           Continue loading products
