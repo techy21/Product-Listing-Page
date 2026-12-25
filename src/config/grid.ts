@@ -1,0 +1,6 @@
+// Keep the numbers and the classes in sync. Tailwind's "lg" starts at 64rem.
+export const GRID_COLUMNS = { mobile: 2, desktop: 4 };
+export const GRID_CLASS_NAME = "grid grid-cols-2 gap-4 lg:grid-cols-4";
+
+/** Tells the browser how wide a tile image is, so it downloads the right size. */
+export const TILE_IMAGE_SIZES = "(min-width: 64rem) 25vw, 50vw";
