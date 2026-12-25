@@ -1,12 +1,7 @@
-New-Item -ItemType Directory -Force .claude/commands | Out-Null
-$text = @'
-
 ---
-
 description: Build one step from PLAN.md, check it, then wait for approval
 argument-hint: "<number>"
 disable-model-invocation: true
-
 ---
 
 Build step $ARGUMENTS from PLAN.md.
@@ -25,5 +20,3 @@ Build step $ARGUMENTS from PLAN.md.
    - anything you are not sure about
 9. If I ask for a change, make it, run all three checks again, and stop again.
 10. Only when I type "approved", commit this step with a short clear message and push. Then stop.
-    '@
-    [System.IO.File]::WriteAllText((Join-Path $PWD '.claude/commands/build-step.md'), $text)

@@ -1,4 +1,3 @@
-$text = @'
 @AGENTS.md
 
 # Project rules
@@ -46,5 +45,3 @@ $text = @'
 - Style with Tailwind. Keep it simple.
 - Use semantic HTML, labels and alt text.
 - Never put secrets in the code.
-  '@
-  [System.IO.File]::WriteAllText((Join-Path $PWD 'CLAUDE.md'), $text)
