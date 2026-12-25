@@ -16,7 +16,18 @@ export async function getProducts(): Promise<Product[]> {
     throw new Error("Products API did not return a list");
   }
 
-  return data.map(toProduct);
+  return uniqueById(data.map(toProduct));
+}
+
+/** Keeps the first item for each id, in the same order. */
+export function uniqueById<T extends { id: number }>(items: T[]): T[] {
+  const seenIds = new Set<number>();
+
+  return items.filter((item) => {
+    if (seenIds.has(item.id)) return false;
+    seenIds.add(item.id);
+    return true;
+  });
 }
 
 /** Checks one API item and keeps only the fields we use. */
