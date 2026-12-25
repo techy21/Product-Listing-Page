@@ -91,5 +91,18 @@ Done when:
 - Changing afterRow in the config moves it, with no other change.
 - Adding a temporary second type passes the type check. Then remove it.
 
+## Step 5: Clean-up and README
+- New file: README.md content (setup, decisions, testing, deployment).
+- Remove: src/hooks/use-column-count.ts and the unused template images in public.
+- Edit: src/lib/grid-items.ts, src/lib/grid-items.test.ts, src/config/grid.ts, src/components/product-grid.tsx, src/components/product-listing.tsx.
+- This replaces the matchMedia part of step 4. On phones the banner moved after the page loaded, because the server cannot know the screen width.
+- Now the grid gets one copy of each content block for mobile and one for desktop. CSS shows the right copy.
+- Test first: with 20 products and row 2, the mobile copy is after 4 products, the desktop copy is after 8, and each product appears once.
+- On phones, hide the "Category" label visually, but keep it for screen readers. "Clear filter" then fits next to the menu and the grid does not move.
+
+Done when:
+- The banner is in the right place before the page's JavaScript loads.
+- Choosing or clearing a filter on a phone does not move the grid.
+
 ## Not included
 Cart, sorting, search, filter in the URL, server-side paging, tests for components or the full page.

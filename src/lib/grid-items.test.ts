@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Product } from "@/types/product";
 import type { RichContentBlock } from "@/types/rich-content";
-import { buildGridItems } from "./grid-items.ts";
+import { buildGridItems, buildResponsiveGridItems } from "./grid-items.ts";
 
 function makeProducts(count: number): Product[] {
   return Array.from({ length: count }, (_, index) => ({
@@ -83,5 +83,21 @@ test("0 products: no banner", () => {
   assert.equal(
     bannerPosition({ total: 0, visibleCount: 8, columns: 4, afterRow: 2 }),
     -1,
+  );
+});
+
+test("both layouts: one banner copy each, and every product once", () => {
+  const items = buildResponsiveGridItems({
+    products: makeProducts(20),
+    visibleCount: 8,
+    columns: { mobile: 2, desktop: 4 },
+    blocks: [makeBanner(2)],
+  });
+
+  assert.deepEqual(
+    items.map((item) =>
+      item.kind === "product" ? item.product.id : item.layout,
+    ),
+    [1, 2, 3, 4, "mobile", 5, 6, 7, 8, "desktop"],
   );
 });

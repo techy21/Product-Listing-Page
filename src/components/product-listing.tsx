@@ -2,9 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ProductGrid } from "@/components/product-grid";
-import { PAGE_SIZE } from "@/config/grid";
-import { useColumnCount } from "@/hooks/use-column-count";
-import { buildGridItems } from "@/lib/grid-items";
+import { GRID_COLUMNS, PAGE_SIZE } from "@/config/grid";
+import { buildResponsiveGridItems } from "@/lib/grid-items";
 import type { Product } from "@/types/product";
 import type { RichContentBlock } from "@/types/rich-content";
 
@@ -23,17 +22,16 @@ export function ProductListing({
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const selectRef = useRef<HTMLSelectElement>(null);
   const loadMoreRef = useRef<HTMLParagraphElement>(null);
-  const columns = useColumnCount();
 
   const isFiltered = category !== ALL_CATEGORIES;
   const categories = [...new Set(products.map((product) => product.category))];
   const matchingProducts = isFiltered
     ? products.filter((product) => product.category === category)
     : products;
-  const gridItems = buildGridItems({
+  const gridItems = buildResponsiveGridItems({
     products: matchingProducts,
     visibleCount,
-    columns,
+    columns: GRID_COLUMNS,
     blocks: contentBlocks,
   });
   const hasMore = visibleCount < matchingProducts.length;
@@ -69,7 +67,7 @@ export function ProductListing({
   return (
     <>
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <label htmlFor="category" className="font-medium">
+        <label htmlFor="category" className="sr-only font-medium sm:not-sr-only">
           Category
         </label>
         <select
@@ -77,7 +75,7 @@ export function ProductListing({
           ref={selectRef}
           value={category}
           onChange={(event) => changeCategory(event.target.value)}
-          className="rounded border border-gray-400 bg-white px-3 py-2"
+          className="h-11 rounded border border-gray-400 bg-white px-3"
         >
           <option value={ALL_CATEGORIES}>All categories</option>
           {categories.map((name) => (
@@ -90,7 +88,7 @@ export function ProductListing({
           <button
             type="button"
             onClick={clearFilter}
-            className="cursor-pointer rounded border border-gray-400 px-3 py-2 hover:bg-gray-100"
+            className="h-11 cursor-pointer rounded border border-gray-400 px-3 hover:bg-gray-100"
           >
             Clear filter
           </button>
