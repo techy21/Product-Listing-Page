@@ -1,5 +1,5 @@
 import { connection } from "next/server";
-import { ProductGrid } from "@/components/product-grid";
+import { ProductListing } from "@/components/product-listing";
 import { getProducts } from "@/lib/products";
 
 export default async function Home() {
@@ -11,5 +11,5 @@ export default async function Home() {
     return <p className="py-16 text-center">No products found</p>;
   }
 
-  return <ProductGrid products={products} />;
+  return <ProductListing products={products} />;
 }
